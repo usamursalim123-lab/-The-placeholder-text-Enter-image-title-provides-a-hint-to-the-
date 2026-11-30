@@ -1,0 +1,6 @@
+{
+  "name": "Vespera — Architectural Luxury Real Estate",
+  "description": "Discover curated architectural residences, coastal villas, penthouses, and landmark new launches across premier global cities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

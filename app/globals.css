@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-serif: var(--brand-font-display, var(--font-playfair)), "Playfair Display", Georgia, serif;
+  --font-sans: var(--brand-font-body, var(--font-inter)), "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-ink-teal: #0B2B2B;
+  --color-deep-forest: #123C3A;
+  --color-warm-sand: #F3EBDD;
+  --color-soft-white: #FFFDF8;
+  --color-copper: #C8643C;
+  --color-amber-glow: #E8A34F;
+  --color-sage: #9DB4A0;
+  --color-charcoal: #1B1B1B;
+  --color-muted-stone: #6B6B6B;
+}
+
+:root {
+  --token-ink-teal: #0B2B2B;
+  --token-deep-forest: #123C3A;
+  --token-warm-sand: #F3EBDD;
+  --token-soft-white: #FFFDF8;
+  --token-copper: #C8643C;
+  --token-amber-glow: #E8A34F;
+  --token-sage: #9DB4A0;
+  --token-text-primary: #1B1B1B;
+  --token-text-muted: #6B6B6B;
+
+  --brand-font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --brand-font-body: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+
+  --surface-canvas: var(--token-warm-sand);
+  --surface-card: #FFFDF8;
+  --surface-subtle: #EAE0CE;
+  --surface-elevated: #FFFFFF;
+  --border-hairline: rgba(11, 43, 43, 0.1);
+  --border-strong: rgba(11, 43, 43, 0.2);
+  --shadow-soft: 0 12px 36px -12px rgba(11, 43, 43, 0.08), 0 4px 12px -4px rgba(11, 43, 43, 0.04);
+  --shadow-floating: 0 24px 60px -16px rgba(11, 43, 43, 0.22);
+}
+
+.dark {
+  --token-text-primary: #F5F1E8;
+  --token-text-muted: #A9BBB4;
+
+  --surface-canvas: var(--token-ink-teal);
+  --surface-card: var(--token-deep-forest);
+  --surface-subtle: #0F3332;
+  --surface-elevated: #174946;
+  --border-hairline: rgba(243, 235, 221, 0.12);
+  --border-strong: rgba(243, 235, 221, 0.24);
+  --shadow-soft: 0 14px 38px -12px rgba(0, 0, 0, 0.36);
+  --shadow-floating: 0 28px 64px -16px rgba(0, 0, 0, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--token-text-primary);
+  font-family: var(--brand-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.font-display {
+  font-family: var(--brand-font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.bg-brand-dark {
+  background-color: var(--token-ink-teal);
+}
+
+.bg-brand-accent {
+  background-color: var(--token-copper);
+}
+
+.text-brand-accent {
+  color: var(--token-copper);
+}
+
+.bg-gradient-teal-forest {
+  background-image: linear-gradient(
+    135deg,
+    var(--token-ink-teal) 0%,
+    var(--token-deep-forest) 58%,
+    var(--token-ink-teal) 100%
+  );
+}
+
+.bg-gradient-copper-amber {
+  background-image: linear-gradient(
+    135deg,
+    var(--token-copper) 0%,
+    var(--token-amber-glow) 100%
+  );
+}
+
+.bg-gradient-copper-amber:hover {
+  filter: brightness(0.94);
+}
+
+.glass-search-bar {
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-floating);
+}
+
+.dark .glass-search-bar {
+  background: rgba(18, 60, 58, 0.88);
+  border-color: rgba(243, 235, 221, 0.16);
+}
+
+.card-surface {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-soft);
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom Range Input for Mortgage Calculator */
+input[type="range"].vespera-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(157, 180, 160, 0.35);
+  outline: none;
+}
+
+.dark input[type="range"].vespera-range {
+  background: rgba(243, 235, 221, 0.16);
+}
+
+input[type="range"].vespera-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--token-copper);
+  border: 3px solid #FFFDF8;
+  box-shadow: 0 2px 8px rgba(11, 43, 43, 0.3);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].vespera-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].vespera-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--token-copper);
+  border: 3px solid #FFFDF8;
+  box-shadow: 0 2px 8px rgba(11, 43, 43, 0.3);
+  cursor: pointer;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
